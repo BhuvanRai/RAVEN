@@ -1,14 +1,16 @@
-import logging
+"""Application entrypoint for RAVEN."""
 
-from config import Settings
+from __future__ import annotations
 
-LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"
+from config import LOG_FORMAT, Settings, configure_logging
 
 
-def main():
+def main() -> Settings:
+    """Initialize configuration and logging, then start RAVEN."""
     settings = Settings()
-    logging.basicConfig(level=settings.log_level, format=LOG_FORMAT)
-    logging.getLogger("raven").info("RAVEN started")
+    logger = configure_logging(settings.log_level)
+    logger.info("RAVEN started (log_level=%s)", settings.log_level)
+    return settings
 
 
 if __name__ == "__main__":
